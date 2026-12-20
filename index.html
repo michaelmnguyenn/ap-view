@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autopilot (view)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="icon" href="brand/autopilot-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css?v=45567d0900">
+</head>
+<body>
+<div class="app">
+  <header class="appbar" aria-label="Autopilot">
+    <span class="brand">Autopilot</span>
+    <nav class="rail" aria-label="Sections">
+      <span class="rail-cat">Monitor</span>
+      <button data-view="home" data-icon="home">Overview</button>
+      <button data-view="manager" data-icon="manager"><span class="lbl-long">Account manager</span><span class="lbl-short">Manager</span></button>
+      <button data-view="accounts" data-icon="accounts">Accounts</button>
+      <span class="rail-cat">Trading</span>
+      <button data-view="strategies" data-icon="strategies">Strategies</button>
+      <button data-view="signals" data-icon="signals">Signals</button>
+      <span class="rail-cat">App</span>
+      <button data-view="settings" data-icon="settings">Settings</button>
+    </nav>
+    <span class="spacer"></span>
+    <div class="acct-pill" aria-label="Status">
+      <button class="chip health" id="st-health" title="What needs you">Checking…</button>
+      <span class="chip" id="st-today" title="Real account results since the daily reset" hidden>Today —</span>
+    </div>
+    <button class="btn small" id="st-pause"><span class="lbl-long">Pause entries</span><span class="lbl-short">Pause</span></button>
+    <button class="btn small kill" id="st-kill" title="Pause entries, switch every strategy off, close local and MyFundedPerps positions and list what to close in Vest"><span class="lbl-long">Flatten all</span><span class="lbl-short">Flatten</span></button>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="statusbar" aria-label="Connection">
+    <span class="chip" id="st-feed"><span class="dot"></span>Prices</span>
+    <span class="chip lat" id="st-lat" title="Time from a bar closing (or an alert arriving) to every account being sized and filled or planned" hidden>Reaction —</span>
+    <span class="chip" id="st-mode" title="Local accounts use simulated fills. Vest accounts show plans for you to review and place.">Local simulation</span>
+    <span class="chip" id="st-inc" hidden></span>
+    <span class="spacer"></span>
+    <span class="chip subtle" id="st-updated">Waiting for first refresh</span>
+    <span class="foot" id="clock"></span>
+  </footer>
+</div>
+<script src="viz.js?v=45567d0900"></script>
+<script src="tchart.js?v=45567d0900"></script>
+  <script src="lchart.js?v=45567d0900"></script>
+<script>window.AUTOPILOT_VIEW = true;</script>
+<script src="app.js?v=45567d0900"></script>
+</body>
+</html>
